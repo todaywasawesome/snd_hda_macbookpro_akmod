@@ -175,3 +175,6 @@ sudo systemctl reboot
 ## Upstream
 
 Source driver patches from [davidjo/snd_hda_macbookpro](https://github.com/davidjo/snd_hda_macbookpro).
+
+## Credits
+All this work was completed by Claude Code running Qwen 3.6:27B "supervised" by Dan Garfield. 
