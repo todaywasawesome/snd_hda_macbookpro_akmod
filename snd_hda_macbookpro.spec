@@ -80,10 +80,7 @@ install -m 0644 /var/tmp/%{name}-build/hda/codecs/cirrus/snd-hda-codec-cs8409.ko
 
 # Install modprobe config to override stock driver with our custom one
 mkdir -p %{buildroot}/etc/modprobe.d
-cat > %{buildroot}/etc/modprobe.d/snd_hda_macbookpro.conf << 'EOF'
-# Override the stock Cirrus CS8409 driver with Apple Mac-specific version.
-install snd_hda_codec_cs8409 /sbin/modprobe --ignore-install snd_hda_codec_cs8409 ; /sbin/insmod /lib/modules/$(uname -r)/extra/snd_hda_macbookpro/snd-hda-codec-cs8409.ko
-EOF
+cp snd_hda_macbookpro.conf %{buildroot}/etc/modprobe.d/snd_hda_macbookpro.conf
 
 %post
 /sbin/depmod -a 2>/dev/null || true
